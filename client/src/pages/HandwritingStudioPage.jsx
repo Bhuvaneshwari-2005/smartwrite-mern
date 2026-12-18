@@ -328,7 +328,7 @@ export default function HandwritingStudioPage() {
                   return (
                     <label
                       key={ink.key}
-                      className={`cursor-pointer flex items-center gap-2 px-3 py-2.5 border rounded-xl text-xs font-bold transition-all shadow-sm ${
+                      className={`cursor-pointer flex min-h-16 flex-col items-center justify-center gap-1.5 px-2 py-2.5 border rounded-xl text-xs font-bold text-center transition-all shadow-sm ${
                         isChecked
                           ? 'border-brand-600 bg-brand-50/80 ring-2 ring-brand-500/15'
                           : 'border-slate-200/80 hover:border-slate-300 bg-white/60'
@@ -346,7 +346,7 @@ export default function HandwritingStudioPage() {
                         className="w-4 h-4 rounded-full shadow-sm flex-shrink-0 border border-white/60"
                         style={{ backgroundColor: ink.hex }}
                       />
-                      <span className="truncate text-slate-800">{ink.label}</span>
+                      <span className="w-full whitespace-normal leading-tight text-slate-800">{ink.label}</span>
                     </label>
                   );
                 })}
