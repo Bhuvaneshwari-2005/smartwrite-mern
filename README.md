@@ -156,3 +156,38 @@ During development and verification of SmartWrite MERN Pro, **Code0 (`frigga.cod
 
 ### MongoDB Conversion History & Logs
 ![SmartWrite History](Screenshots/History.png)
+
+---
+
+## Application Architecture
+
+```text
+React + Vite Frontend (client/)
+        │  Axios HTTP requests (JSON / multipart form-data)
+        ▼
+Express.js REST API (server/)
+   ├── Multer Upload & Validation Middleware
+   ├── OCR Service (Tesseract.js WASM)
+   ├── Handwriting PDF & DOCX Services (PDFKit, docx)
+   └── Mongoose ODM ──► MongoDB Atlas (Conversion History)
+```
+
+---
+
+## AI Development Experience (Code0)
+
+I used the **Code0 (`frigga.code0`)** VS Code extension (with GitHub Copilot CLI) during development and debugging to inspect files, fix UI and backend bugs, and write API tests. After every edit, I independently verified the changes using `git diff`, tested the live app in the browser, and ran the automated test suite (`npm test`) to confirm everything worked cleanly.
+
+- **Task 1 (OCR Badge):** Code0 located the mismatched label across frontend and backend; I verified the diff and confirmed the OCR page shows **Tesseract.js**.
+- **Task 2 (Ink Palette Layout):** Code0 refactored the button layout; I verified all 5 ink names display without clipping in the browser.
+- **Task 3 (Backend Validation):** Code0 added input and ID checks in `conversionController.js`; I tested invalid requests and confirmed clean `400`/`404` JSON responses.
+- **Task 4 (API Tests):** Code0 created `server/tests/api.test.js` and added `npm test`; I ran the suite against the running server and verified **2/2 tests passed**.
+
+---
+
+## Known Limitations
+
+- **OCR Accuracy:** Handwriting recognition accuracy depends on image lighting, contrast, and legibility when using Tesseract.js.
+- **First-Time OCR Delay:** The first OCR scan downloads Tesseract language data, making the initial request slower than subsequent scans.
+- **Authentication:** The app is currently a single-workspace tool without user login/authentication.
+- **Local Testing Prerequisite:** Automated API tests (`npm test`) expect the backend server to be running locally on port `5000`.
