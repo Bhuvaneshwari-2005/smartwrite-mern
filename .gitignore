@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Uploads & generated outputs
+server/uploads/
+!server/uploads/.gitkeep
+server/outputs/
+!server/outputs/.gitkeep
+*.traineddata
+
+# Client production build
+client/dist/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+.env
+node_modules/
+server/uploads/
+server/outputs/
+*.traineddata

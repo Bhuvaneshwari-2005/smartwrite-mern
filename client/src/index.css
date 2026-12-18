@@ -1,0 +1,160 @@
+/* SmartWrite Pro - Light Crystal Glassmorphism (Apple macOS / iOS Style) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f6f8fc;
+  color: #1e293b;
+  min-height: 100vh;
+}
+
+.font-handwriting {
+  font-family: 'Caveat', 'Indie Flower', 'Dancing Script', cursive;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Luminous Pastel Aurora Mesh Orbs */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.orb-1 {
+  position: absolute;
+  top: -10%;
+  left: 15%;
+  width: 750px;
+  height: 750px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, rgba(168, 85, 247, 0.1) 40%, transparent 70%);
+  filter: blur(80px);
+}
+
+.orb-2 {
+  position: absolute;
+  top: 25%;
+  right: -5%;
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(99, 102, 241, 0.08) 45%, transparent 70%);
+  filter: blur(90px);
+}
+
+.orb-3 {
+  position: absolute;
+  bottom: -15%;
+  left: 20%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.12) 0%, rgba(251, 146, 60, 0.08) 45%, transparent 70%);
+  filter: blur(90px);
+}
+
+/* Subtle Technical Micro-Dot Grid */
+.bg-grid-pattern {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Crystal Frosted Glass Panels */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 20px 40px -15px rgba(15, 23, 42, 0.05),
+    0 1px 3px 0 rgba(15, 23, 42, 0.03),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass-panel-subtle {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.04);
+}
+
+/* Crystal Frosted Glass Input & Textarea */
+.glass-input {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  color: #0f172a;
+}
+
+.glass-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* Realistic Notebook Paper Rulings */
+.paper-lined-realistic {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(90deg, transparent 48px, #f87171 48px, #f87171 50px, transparent 50px),
+    linear-gradient(#e2e8f0 1px, transparent 1px);
+  background-size: 100% 100%, 100% 32px;
+  line-height: 32px;
+}
+
+.paper-grid-realistic {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(#e2e8f0 1px, transparent 1px),
+    linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.paper-parchment-realistic {
+  background-color: #faf5e8;
+  background-image:
+    linear-gradient(90deg, transparent 48px, #fca5a5 48px, #fca5a5 50px, transparent 50px),
+    linear-gradient(#e5dcbe 1px, transparent 1px);
+  background-size: 100% 100%, 100% 32px;
+  line-height: 32px;
+}
+
+.paper-blank-realistic {
+  background-color: #ffffff;
+}
+
+/* Smooth custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+/* Card Hover Elevation */
+.hover-lift {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 25px 35px -12px rgba(99, 102, 241, 0.12), 0 4px 6px -2px rgba(15, 23, 42, 0.04);
+  border-color: rgba(99, 102, 241, 0.35);
+}
